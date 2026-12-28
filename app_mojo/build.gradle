@@ -2,6 +2,7 @@ plugins {
     id 'com.android.application' version '8.11.1'
     id 'de.undercouch.download' version '5.6.0'
     id 'org.ajoberstar.grgit' version '5.3.2'
+    id 'org.jetbrains.kotlin.android' version '2.2.10'
 }
 
 import de.undercouch.gradle.tasks.download.Download
@@ -44,6 +45,12 @@ configurations {
     instrumentedClasspath {
         canBeConsumed = false
         canBeResolved = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }
 
