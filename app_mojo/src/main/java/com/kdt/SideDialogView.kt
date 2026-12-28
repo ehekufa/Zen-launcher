@@ -28,12 +28,14 @@ abstract class SideDialogView(
     private var mDialogLayout: ViewGroup? = null
     private var mScrollView: DefocusableScrollView? = null
 
-    /** Accessed as a field by Java subclasses */
+    /** Accessed as fields by Java subclasses */
     @JvmField
     protected var mDialogContent: View? = null
 
+    @JvmField
     protected val mMargin: Int = context.resources.getDimensionPixelOffset(R.dimen._20sdp)
     private var mSideDialogAnimator: ObjectAnimator? = null
+    @JvmField
     protected var mDisplaying = false
 
     /* UI elements */
