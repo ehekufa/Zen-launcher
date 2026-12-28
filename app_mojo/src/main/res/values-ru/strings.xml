@@ -500,4 +500,6 @@
     <string name="pref_clean_partfiles_subtitle">Очистить кеш недозагруженных файлов. В данный момент используется %.2f МБ</string>
     <string name="clean_partfiles_wait">Очистка кеша скачиваний…</string>
     <string name="top_panel_toggle">Верхняя панель</string>
+    <string name="mcl_setting_optimized_gc">Оптимизированный сборщик мусора (G1)</string>
+    <string name="mcl_setting_optimized_gc_subtitle">Более ровные паузы в игре. Не применяется, если в аргументах Java уже выбран другой сборщик.</string>
 </resources>
