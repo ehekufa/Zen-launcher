@@ -36,7 +36,7 @@ class TextProgressBar : ProgressBar {
     private fun initStyle() {
         progressDrawable = ResourcesCompat.getDrawable(resources, R.drawable.view_text_progressbar, null)
         progress = 35
-        mTextPaint.color = Color.WHITE
+        mTextPaint.color = Color.parseColor("#2B3038")
         mTextPaint.flags = Paint.FAKE_BOLD_TEXT_FLAG
         mTextPaint.isAntiAlias = true
     }

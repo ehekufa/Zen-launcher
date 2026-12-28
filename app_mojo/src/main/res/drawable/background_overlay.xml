@@ -7,4 +7,5 @@
         android:right="@dimen/padding_small"
         android:top="@dimen/padding_small" />
     <solid android:color="@color/background_overlay" />
+    <corners android:radius="@dimen/_12sdp" />
 </shape>
