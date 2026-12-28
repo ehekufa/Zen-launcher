@@ -158,7 +158,6 @@ public class LauncherActivity extends BaseActivity {
     }
 
     @Override
-    @Override
     protected void onNewIntent(android.content.Intent intent) {
         super.onNewIntent(intent);
         openRequestedSettings(intent);
@@ -178,6 +177,7 @@ public class LauncherActivity extends BaseActivity {
         }
     }
 
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mojo_ui);
