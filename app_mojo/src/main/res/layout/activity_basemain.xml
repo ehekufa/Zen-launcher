@@ -52,6 +52,19 @@
 				android:inputType="textFilter|textImeMultiLine|textAutoComplete|textAutoCorrect"
 				tools:ignore="TouchTargetSizeCheck" />
 
+			<ImageButton
+				android:id="@+id/top_panel_toggle"
+				android:layout_width="48dp"
+				android:layout_height="26dp"
+				android:layout_gravity="top|center_horizontal"
+				android:layout_marginTop="4dp"
+				android:background="@drawable/background_card"
+				android:contentDescription="@string/top_panel_toggle"
+				android:elevation="6dp"
+				android:padding="2dp"
+				android:scaleType="centerInside"
+				android:src="@drawable/ic_chevron_up" />
+
 			<git.artdeell.mojo.input.handleview.DrawerPullButton
 				android:id="@+id/drawer_button"
 				android:layout_width="40dp"

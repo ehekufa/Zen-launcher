@@ -49,7 +49,7 @@ public class ControlButton extends TextView implements ControlInterface {
         mControlLayout = layout;
         setGravity(Gravity.CENTER);
         setAllCaps(LauncherPreferences.PREF_BUTTON_ALL_CAPS);
-        setTextColor(Color.WHITE);
+        setTextColor(Color.parseColor("#2B3038"));
         setPadding(4, 4, 4, 4);
         setTextSize(14); // Nullify the default size setting
         setOutlineProvider(null); // Disable shadow casting, removing one drawing pass

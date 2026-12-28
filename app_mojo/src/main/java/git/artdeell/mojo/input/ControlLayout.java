@@ -2,6 +2,7 @@ package git.artdeell.mojo.input;
 
 import static android.content.Context.INPUT_METHOD_SERVICE;
 
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Insets;
@@ -243,6 +244,56 @@ public class ControlLayout extends FrameLayout {
 	public void saveLayout(String path) throws Exception {
 		mLayout.save(path);
 		setModified(false);
+	}
+
+	// ---- Top panel: buttons in the top band slide up and out of the screen ----
+	private static final long TOP_PANEL_ANIM_MS = 220;
+	private static final float TOP_PANEL_BAND = 0.25f; // fraction of the height counted as "top"
+	private boolean mTopPanelShown = true;
+	private float mTopPanelOffset = 0f;
+	private ValueAnimator mTopPanelAnimator;
+	private final HashMap<View, Float> mTopPanelBase = new HashMap<>();
+
+	public boolean isTopPanelShown(){
+		return mTopPanelShown;
+	}
+
+	public void toggleTopPanel(){
+		setTopPanelShown(!mTopPanelShown);
+	}
+
+	public void setTopPanelShown(boolean shown){
+		if(shown == mTopPanelShown && mTopPanelAnimator == null) return;
+		mTopPanelShown = shown;
+
+		if(mTopPanelAnimator != null) mTopPanelAnimator.cancel();
+
+		// Remember the base translation of each top-band button (without our offset)
+		if(shown == false){
+			mTopPanelBase.clear();
+			for(ControlInterface button : getButtonChildren()){
+				View v = button.getControlView();
+				if(v.getTop() + v.getTranslationY() - mTopPanelOffset < getHeight() * TOP_PANEL_BAND){
+					mTopPanelBase.put(v, v.getTranslationY() - mTopPanelOffset);
+				}
+			}
+		}
+		if(mTopPanelBase.isEmpty()){
+			mTopPanelOffset = shown ? 0f : mTopPanelOffset;
+			return;
+		}
+
+		final float start = mTopPanelOffset;
+		final float end = shown ? 0f : -(float) getHeight();
+		mTopPanelAnimator = ValueAnimator.ofFloat(start, end);
+		mTopPanelAnimator.setDuration(TOP_PANEL_ANIM_MS);
+		mTopPanelAnimator.addUpdateListener(a -> {
+			mTopPanelOffset = (float) a.getAnimatedValue();
+			for(java.util.Map.Entry<View, Float> e : mTopPanelBase.entrySet()){
+				e.getKey().setTranslationY(e.getValue() + mTopPanelOffset);
+			}
+		});
+		mTopPanelAnimator.start();
 	}
 
 	public void toggleControlVisible(){
