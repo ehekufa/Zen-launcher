@@ -86,7 +86,7 @@ public class DataMigrator {
     }
 
     /**
-     * Migrate data from other MojoLauncher installations.
+     * Migrate data from other Zen Launcher installations.
     */
     public void migrateData(){
         String authority = uri.getAuthority();

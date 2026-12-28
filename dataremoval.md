@@ -1,5 +1,5 @@
-# Remove MojoLauncher account data
-MojoLauncher uses two types of accounts:
+# Remove Zen Launcher account data
+Zen Launcher uses two types of accounts:
 - Local accounts
 - Microsoft accounts
 <br>
