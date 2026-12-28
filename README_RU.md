@@ -29,16 +29,13 @@
 
 ## Как получить Zen Launcher
 
-Получить копию Zen Launcher можно четырьмя способами:
+Получить копию Zen Launcher можно тремя способами:
 
 1. Можно скачать готовый билд с раздела [релизов](http://github.com/mojolauncher/mojolauncher/releases).
 
-2. Можно скачать с Google Play нажав на кнопку ниже:
-[![Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=git.artdeell.mjlaunch)
+2. Можно скачать с ранние билды с [Github Actions](http://github.com/mojolauncher/mojolauncher/actions).
 
-3. Можно скачать с ранние билды с [Github Actions](http://github.com/mojolauncher/mojolauncher/actions).
-
-4. Можно [собрать](#building) с исходного кода.
+3. Можно [собрать](#building) с исходного кода.
 ## Сборка  
 * Скомпилируйте лаунчер (все необходимые компоненты скачаются автоматически)
 ```
