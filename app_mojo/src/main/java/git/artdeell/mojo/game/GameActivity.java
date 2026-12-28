@@ -38,6 +38,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -81,6 +82,7 @@ import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.Objects;
 
+import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.R;
 
 public class GameActivity extends BaseActivity implements ControlButtonMenuListener, EditorExitable, ServiceConnection {
@@ -94,6 +96,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     private DrawerLayout drawerLayout;
     private ListView navDrawer;
     private View mDrawerPullButton;
+    private View mGameSidePanel;
     private View mTopPanelToggle;
     private GyroControl mGyroControl = null;
     private ControlLayout mControlLayout;
@@ -231,7 +234,9 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             mControlLayout.toggleTopPanel();
             v.animate().rotation(mControlLayout.isTopPanelShown() ? 0f : 180f).setDuration(220).start();
         });
-        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED, GravityCompat.END);
+        drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED, GravityCompat.START);
+        bindSidePanel();
         launcherGLView.mCursorView.setCursorScale(LauncherPreferences.PREF_MOUSESCALE);
         weakCursor = new WeakReference<>(launcherGLView.mCursorView);
 
@@ -304,7 +309,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         } catch (Throwable th) {
             Tools.showError(this, th);
         }
-        mDrawerPullButton.setVisibility(mControlLayout.hasMenuButton() ? View.GONE : View.VISIBLE);
+        mDrawerPullButton.setVisibility(View.GONE);
         mControlLayout.toggleControlVisible();
     }
 
@@ -326,6 +331,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         loggerView = findViewById(R.id.mainLoggerView);
         touchCharInput = findViewById(R.id.mainTouchCharInput);
         mDrawerPullButton = findViewById(R.id.drawer_button);
+        mGameSidePanel = findViewById(R.id.game_side_panel);
         mTopPanelToggle = findViewById(R.id.top_panel_toggle);
         mHotbarView = findViewById(R.id.hotbar_view);
         mLoadingScreen = findViewById(R.id.main_loading_screen);
@@ -543,8 +549,56 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
 
     @Override
     public void onClickedMenu() {
-        drawerLayout.openDrawer(navDrawer);
-        navDrawer.requestLayout();
+        if(isInEditor) {
+            drawerLayout.openDrawer(navDrawer);
+            navDrawer.requestLayout();
+        } else {
+            drawerLayout.openDrawer(mGameSidePanel);
+        }
+    }
+
+    /** Wire the icon-only side panel: settings sections first, then in-game actions */
+    private void bindSidePanel() {
+        final int[] sectionButtons = {R.id.side_section_0, R.id.side_section_1, R.id.side_section_2,
+                R.id.side_section_3, R.id.side_section_4};
+        final int[] sectionTitles = {R.string.preference_video_title, R.string.preference_control_title,
+                R.string.preference_java_title, R.string.preference_misc_title, R.string.preference_experimental_title};
+        final String[] sectionFragments = {
+                "git.artdeell.mojo.prefs.screens.LauncherPreferenceVideoFragment",
+                "git.artdeell.mojo.prefs.screens.LauncherPreferenceControlFragment",
+                "git.artdeell.mojo.prefs.screens.LauncherPreferenceJavaFragment",
+                "git.artdeell.mojo.prefs.screens.LauncherPreferenceMiscellaneousFragment",
+                "git.artdeell.mojo.prefs.screens.LauncherPreferenceExperimentalFragment"};
+        for (int i = 0; i < sectionButtons.length; i++) {
+            final String fragment = sectionFragments[i];
+            View button = findViewById(sectionButtons[i]);
+            button.setContentDescription(getString(sectionTitles[i]));
+            button.setOnClickListener(v -> {
+                drawerLayout.closeDrawers();
+                openLauncherSettings(fragment);
+            });
+        }
+
+        final int[] actionButtons = {R.id.side_action_0, R.id.side_action_1, R.id.side_action_2,
+                R.id.side_action_3, R.id.side_action_4};
+        final String[] labels = getResources().getStringArray(R.array.menu_ingame);
+        for (int i = 0; i < actionButtons.length && i < labels.length; i++) {
+            final int position = i;
+            View button = findViewById(actionButtons[i]);
+            button.setContentDescription(labels[i]);
+            button.setOnClickListener(v -> {
+                if (gameActionClickListener != null)
+                    gameActionClickListener.onItemClick(null, null, position, 0);
+            });
+        }
+    }
+
+    /** Opens a launcher settings section in the launcher UI (separate process) */
+    private void openLauncherSettings(String fragmentClassName) {
+        Intent intent = new Intent(this, LauncherActivity.class);
+        intent.putExtra(LauncherActivity.EXTRA_SETTINGS_FRAGMENT, fragmentClassName);
+        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+        startActivity(intent);
     }
 
     @Override
@@ -554,7 +608,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             mControlLayout.setModifiable(false);
             System.gc();
             mControlLayout.loadLayout(instance.getLaunchControls());
-            mDrawerPullButton.setVisibility(mControlLayout.hasMenuButton() ? View.GONE : View.VISIBLE);
+            mDrawerPullButton.setVisibility(View.GONE);
         } catch (Exception e) {
             Tools.showError(this,e);
         }
