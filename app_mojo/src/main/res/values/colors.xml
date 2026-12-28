@@ -3,16 +3,23 @@
     <color name="control_button_color">#4CC4C4C4</color>
     <color name="control_button_pressed_color">#4D000000</color>
 
-    <color name="minebutton_color">#91dffb</color>
-    <color name="minebutton_secondary">#2a2a2a</color>
-    <color name="background_app">#181818</color>
-    <color name="divider">@color/background_overlay</color>
-    <color name="background_overlay">#464646</color>
-    <color name="background_status_bar">#242424</color>
-    <color name="background_bottom_bar">#232323</color>
-    <color name="icon_outline_color">#FFFFFF</color>
+    <!-- Soft pastel accent -->
+    <color name="minebutton_color">#8ED3F2</color>
+    <color name="minebutton_secondary">#E6EBF1</color>
+    <color name="minebutton_pressed">#D6EEFA</color>
 
-    <color name="primary_text">#FFFFFF</color>
-    <color name="secondary_text">#B2B2B2</color>
+    <!-- Light, soft surfaces -->
+    <color name="background_app">#FFFFFF</color>
+    <color name="divider">@color/background_overlay</color>
+    <color name="background_overlay">#F0F3F7</color>
+    <color name="background_status_bar">#F7F9FB</color>
+    <color name="background_bottom_bar">#F7F9FB</color>
+    <color name="background_input">#F3F6FA</color>
+    <color name="line_unselected">#D3DAE3</color>
+    <color name="button_normal">#EEF2F7</color>
+    <color name="icon_outline_color">#4A525E</color>
+
+    <color name="primary_text">#2B3038</color>
+    <color name="secondary_text">#7C8492</color>
 
 </resources>

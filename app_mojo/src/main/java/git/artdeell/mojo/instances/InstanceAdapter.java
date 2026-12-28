@@ -94,7 +94,7 @@ public class InstanceAdapter extends BaseAdapter {
 
         // Set selected background if needed
         if(idx == mSelectionIndex && displaySelection) {
-            extendedTextView.setBackgroundColor(ColorUtils.setAlphaComponent(Color.WHITE, 60));
+            extendedTextView.setBackgroundColor(ColorUtils.setAlphaComponent(Color.parseColor("#8ED3F2"), 90));
         }else {
             extendedTextView.setBackgroundColor(Color.TRANSPARENT);
         }
