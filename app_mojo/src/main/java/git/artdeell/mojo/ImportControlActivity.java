@@ -1,5 +1,6 @@
 package git.artdeell.mojo;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
@@ -40,6 +41,7 @@ public class ImportControlActivity extends Activity {
     
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         if(Tools.checkStorageInteractive(this)) {
             Tools.initStorageConstants(getApplicationContext());

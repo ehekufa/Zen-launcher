@@ -1,5 +1,6 @@
 package com.kdt.mcgui
 
+import git.artdeell.mojo.utils.ThemeManager
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -36,7 +37,7 @@ class TextProgressBar : ProgressBar {
     private fun initStyle() {
         progressDrawable = ResourcesCompat.getDrawable(resources, R.drawable.view_text_progressbar, null)
         progress = 35
-        mTextPaint.color = Color.parseColor("#2B3038")
+        mTextPaint.color = ThemeManager.color(context, R.attr.tc_primary_text)
         mTextPaint.flags = Paint.FAKE_BOLD_TEXT_FLAG
         mTextPaint.isAntiAlias = true
     }

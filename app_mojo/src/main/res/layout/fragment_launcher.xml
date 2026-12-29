@@ -6,7 +6,7 @@
     android:id="@+id/fragment_menu_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_app">
+    android:background="?attr/tc_background_app">
 
     <!-- Left: a narrow column of icon-only actions -->
     <LinearLayout
@@ -114,7 +114,7 @@
         android:id="@+id/_background_display_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/background_bottom_bar"
+        android:background="?attr/tc_background_bottom_bar"
         android:translationZ="-1dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="@id/mc_version_spinner" />

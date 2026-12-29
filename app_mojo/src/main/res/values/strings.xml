@@ -582,4 +582,18 @@
     <string name="skin_upload_failed">Could not upload the skin</string>
     <string name="skin_upload_local_only">Offline accounts cannot upload skins. Add a Microsoft or Ely.by account.</string>
     <string name="skin_pick_first">Choose a skin file first</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_femboy">Femboy</string>
+    <string-array name="theme_names">
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_femboy</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>light</item>
+        <item>dark</item>
+        <item>femboy</item>
+    </string-array>
 </resources>

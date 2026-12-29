@@ -1,5 +1,6 @@
 package git.artdeell.mojo;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import android.Manifest;
 import android.app.NotificationManager;
@@ -179,6 +180,7 @@ public class LauncherActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mojo_ui);
         openRequestedSettings(getIntent());

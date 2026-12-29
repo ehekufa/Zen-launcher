@@ -6,7 +6,7 @@
         android:left="@dimen/padding_small"
         android:right="@dimen/padding_small"
         android:top="@dimen/padding_small" />
-    <solid android:color="@color/background_app" />
+    <solid android:color="?attr/tc_background_app" />
     <corners android:radius="@dimen/_16sdp" />
-    <stroke android:width="1dp" android:color="@color/line_unselected"/>
+    <stroke android:width="1dp" android:color="?attr/tc_line_unselected"/>
 </shape>

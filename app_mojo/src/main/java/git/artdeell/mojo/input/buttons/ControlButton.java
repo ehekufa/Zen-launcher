@@ -1,5 +1,6 @@
 package git.artdeell.mojo.input.buttons;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import static git.artdeell.mojo.CallbackBridge.sendMouseButton;
 
 import android.annotation.SuppressLint;
@@ -63,15 +64,15 @@ public class ControlButton extends TextView implements ControlInterface {
         mControlLayout = layout;
         setGravity(Gravity.CENTER);
         setAllCaps(LauncherPreferences.PREF_BUTTON_ALL_CAPS);
-        setTextColor(Color.parseColor("#2B3038"));
+        setTextColor(ThemeManager.color(getContext(), R.attr.tc_primary_text));
         setPadding(4, 4, 4, 4);
         setTextSize(14); // Nullify the default size setting
         setOutlineProvider(null); // Disable shadow casting, removing one drawing pass
         setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
-        mFillNormal = ContextCompat.getColor(getContext(), R.color.button_normal);
-        mFillToggled = ContextCompat.getColor(getContext(), R.color.minebutton_pressed);
-        mStrokeNormal = ContextCompat.getColor(getContext(), R.color.line_unselected);
-        mStrokeToggled = ContextCompat.getColor(getContext(), R.color.minebutton_color);
+        mFillNormal = ThemeManager.color(getContext(), R.attr.tc_button_normal);
+        mFillToggled = ThemeManager.color(getContext(), R.attr.tc_minebutton_pressed);
+        mStrokeNormal = ThemeManager.color(getContext(), R.attr.tc_line_unselected);
+        mStrokeToggled = ThemeManager.color(getContext(), R.attr.tc_minebutton_color);
         mStrokeWidth = getResources().getDisplayMetrics().density;
         mStrokePaint.setStyle(Paint.Style.STROKE);
         mStrokePaint.setStrokeWidth(mStrokeWidth);

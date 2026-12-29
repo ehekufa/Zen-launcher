@@ -1,5 +1,6 @@
 package git.artdeell.mojo.awt;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import android.annotation.SuppressLint;
 import android.net.Uri;
 import android.os.Bundle;
@@ -74,6 +75,7 @@ public class AWTActivity extends BaseActivity implements View.OnTouchListener {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_java_gui_launcher);
 

@@ -6,4 +6,20 @@
         <!-- Redefine to be able to fetch the value -->
         <attr name="android:min" />
     </declare-styleable>
+    <attr name="tc_icon_outline_color" format="color" />
+    <attr name="tc_background_app" format="color" />
+    <attr name="tc_minebutton_color" format="color" />
+    <attr name="tc_primary_text" format="color" />
+    <attr name="tc_line_unselected" format="color" />
+    <attr name="tc_background_status_bar" format="color" />
+    <attr name="tc_background_overlay" format="color" />
+    <attr name="tc_minebutton_secondary" format="color" />
+    <attr name="tc_button_normal" format="color" />
+    <attr name="tc_background_bottom_bar" format="color" />
+    <attr name="tc_secondary_text" format="color" />
+    <attr name="tc_minebutton_pressed" format="color" />
+    <attr name="tc_divider" format="color" />
+    <attr name="tc_control_button_pressed_color" format="color" />
+    <attr name="tc_control_button_color" format="color" />
+    <attr name="tc_background_input" format="color" />
 </resources>

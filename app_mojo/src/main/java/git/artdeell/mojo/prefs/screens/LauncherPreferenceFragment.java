@@ -1,6 +1,7 @@
 package git.artdeell.mojo.prefs.screens;
 
 
+import git.artdeell.mojo.utils.ThemeManager;
 import android.Manifest;
 import android.app.Activity;
 import android.content.SharedPreferences;
@@ -25,7 +26,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        view.setBackgroundColor(getResources().getColor(R.color.background_app));
+        view.setBackgroundColor(ThemeManager.color(view.getContext(), R.attr.tc_background_app));
         super.onViewCreated(view, savedInstanceState);
     }
 
@@ -34,6 +35,18 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         mVisibilityUpdater = this::updateVisibility;
         addPreferencesFromResource(R.xml.pref_main);
         setupNotificationRequestPreference();
+        setupThemePreference();
+    }
+
+    private void setupThemePreference() {
+        Preference themePreference = findPreference(ThemeManager.PREF_APP_THEME);
+        if(themePreference == null) return;
+        themePreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            // Recreate after the new value has been stored
+            View decor = requireActivity().getWindow().getDecorView();
+            decor.post(() -> requireActivity().recreate());
+            return true;
+        });
     }
 
     private void updateVisibility(){

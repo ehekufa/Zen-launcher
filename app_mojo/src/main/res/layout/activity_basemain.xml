@@ -134,7 +134,7 @@
 		android:layout_width="72dp"
 		android:layout_height="match_parent"
 		android:layout_gravity="start"
-		android:background="@color/background_app"
+		android:background="?attr/tc_background_app"
 		android:elevation="12dp"
 		android:fillViewport="true">
 
@@ -196,7 +196,7 @@
 				android:layout_width="32dp"
 				android:layout_height="1dp"
 				android:layout_marginBottom="10dp"
-				android:background="@color/minebutton_secondary" />
+				android:background="?attr/tc_minebutton_secondary" />
 
 			<ImageButton
 				android:id="@+id/side_action_0"

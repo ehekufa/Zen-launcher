@@ -1,5 +1,6 @@
 package com.kdt.mcgui;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
@@ -63,7 +64,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
 
         @Override
         public boolean onValueSet(String key, @NonNull String value) {
-            mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
+            mLoginBarPaint.setColor(ThemeManager.color(getContext(), R.attr.tc_minebutton_color));
             BackgroundLogin backgroundLogin = mAuthType.createAuth();
             backgroundLogin.createAccount(AccountSpinner.this, value);
             return false;
@@ -127,8 +128,8 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         setOnItemSelectedListener(this);
         reload();
 
-        setBackgroundColor(getResources().getColor(R.color.background_status_bar));
-        mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
+        setBackgroundColor(ThemeManager.color(getContext(), R.attr.tc_background_status_bar));
+        mLoginBarPaint.setColor(ThemeManager.color(getContext(), R.attr.tc_minebutton_color));
         mLoginBarPaint.setStrokeWidth(getResources().getDimensionPixelOffset(R.dimen._2sdp));
         mLoginStepAnimator.addUpdateListener(this);
         mLoginStep = mMaxSteps;

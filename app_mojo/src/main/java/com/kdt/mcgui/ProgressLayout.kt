@@ -1,5 +1,6 @@
 package com.kdt.mcgui
 
+import git.artdeell.mojo.utils.ThemeManager
 import android.content.Context
 import android.util.AttributeSet
 import android.util.Log
@@ -63,7 +64,7 @@ class ProgressLayout : ConstraintLayout, View.OnClickListener, TaskCountListener
         mLinearLayout = findViewById(R.id.progress_linear_layout)
         mTaskNumberDisplayer = findViewById(R.id.progress_textview)
         mFlipArrow = findViewById(R.id.progress_flip_arrow)
-        setBackgroundColor(resources.getColor(R.color.background_bottom_bar))
+        setBackgroundColor(ThemeManager.color(context, R.attr.tc_background_bottom_bar))
         setOnClickListener(this)
     }
 
