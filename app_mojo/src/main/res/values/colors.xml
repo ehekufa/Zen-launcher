@@ -58,4 +58,22 @@
     <color name="femboy_control_button_pressed_color">#4D7A3E66</color>
     <color name="femboy_control_button_color">#4CF7A8D4</color>
     <color name="femboy_background_input">#FCEFF7</color>
+
+    <!-- New Year theme palette -->
+    <color name="newyear_icon_outline_color">#2F5E45</color>
+    <color name="newyear_background_app">#F7FBF8</color>
+    <color name="newyear_minebutton_color">#F2B632</color>
+    <color name="newyear_primary_text">#1F3D2B</color>
+    <color name="newyear_line_unselected">#C5DCCB</color>
+    <color name="newyear_background_status_bar">#EEF6F0</color>
+    <color name="newyear_background_overlay">#E8F3EC</color>
+    <color name="newyear_minebutton_secondary">#F7E7B0</color>
+    <color name="newyear_button_normal">#E6F1E9</color>
+    <color name="newyear_background_bottom_bar">#EEF6F0</color>
+    <color name="newyear_secondary_text">#5C7A66</color>
+    <color name="newyear_minebutton_pressed">#FBEFC9</color>
+    <color name="newyear_divider">#C5DCCB</color>
+    <color name="newyear_control_button_pressed_color">#4D2F5E45</color>
+    <color name="newyear_control_button_color">#4CB7D9C2</color>
+    <color name="newyear_background_input">#F2F8F4</color>
 </resources>

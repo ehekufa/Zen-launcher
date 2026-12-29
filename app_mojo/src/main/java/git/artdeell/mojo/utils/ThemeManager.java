@@ -20,6 +20,7 @@ public final class ThemeManager {
     public static final String THEME_LIGHT = "light";
     public static final String THEME_DARK = "dark";
     public static final String THEME_FEMBOY = "femboy";
+    public static final String THEME_NEW_YEAR = "newyear";
 
     private ThemeManager() {}
 
@@ -31,6 +32,7 @@ public final class ThemeManager {
         switch (themeName) {
             case THEME_DARK: return R.style.MojoLauncher_Dark;
             case THEME_FEMBOY: return R.style.MojoLauncher_Femboy;
+            case THEME_NEW_YEAR: return R.style.MojoLauncher_NewYear;
             default: return R.style.MojoLauncher;
         }
     }

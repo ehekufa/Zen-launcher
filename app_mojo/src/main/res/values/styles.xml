@@ -44,6 +44,54 @@
 
     <style name="MojoLauncher.AppTheme" parent="MojoLauncher"/>
 
+    <style name="MojoLauncher.NewYear" parent="MojoLauncher">
+        <item name="preferenceTheme">@style/MojoLauncher.NewYear.Preference</item>
+        <item name="colorAccent">@color/newyear_minebutton_color</item>
+        <item name="colorControlActivated">@color/newyear_minebutton_color</item>
+        <item name="colorButtonNormal">@color/newyear_button_normal</item>
+        <item name="android:textColorPrimary">@color/newyear_primary_text</item>
+        <item name="android:textColorSecondary">@color/newyear_secondary_text</item>
+        <item name="android:statusBarColor">@color/newyear_background_status_bar</item>
+        <item name="android:navigationBarColor">@color/newyear_background_app</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="tc_icon_outline_color">@color/newyear_icon_outline_color</item>
+        <item name="tc_background_app">@color/newyear_background_app</item>
+        <item name="tc_minebutton_color">@color/newyear_minebutton_color</item>
+        <item name="tc_primary_text">@color/newyear_primary_text</item>
+        <item name="tc_line_unselected">@color/newyear_line_unselected</item>
+        <item name="tc_background_status_bar">@color/newyear_background_status_bar</item>
+        <item name="tc_background_overlay">@color/newyear_background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/newyear_minebutton_secondary</item>
+        <item name="tc_button_normal">@color/newyear_button_normal</item>
+        <item name="tc_background_bottom_bar">@color/newyear_background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/newyear_secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/newyear_minebutton_pressed</item>
+        <item name="tc_divider">@color/newyear_divider</item>
+        <item name="tc_control_button_pressed_color">@color/newyear_control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/newyear_control_button_color</item>
+        <item name="tc_background_input">@color/newyear_background_input</item>
+    </style>
+
+    <style name="MojoLauncher.NewYear.Preference" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="tc_icon_outline_color">@color/newyear_icon_outline_color</item>
+        <item name="tc_background_app">@color/newyear_background_app</item>
+        <item name="tc_minebutton_color">@color/newyear_minebutton_color</item>
+        <item name="tc_primary_text">@color/newyear_primary_text</item>
+        <item name="tc_line_unselected">@color/newyear_line_unselected</item>
+        <item name="tc_background_status_bar">@color/newyear_background_status_bar</item>
+        <item name="tc_background_overlay">@color/newyear_background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/newyear_minebutton_secondary</item>
+        <item name="tc_button_normal">@color/newyear_button_normal</item>
+        <item name="tc_background_bottom_bar">@color/newyear_background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/newyear_secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/newyear_minebutton_pressed</item>
+        <item name="tc_divider">@color/newyear_divider</item>
+        <item name="tc_control_button_pressed_color">@color/newyear_control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/newyear_control_button_color</item>
+        <item name="tc_background_input">@color/newyear_background_input</item>
+    </style>
+
     <style name="MojoLauncher.Preference" parent="PreferenceThemeOverlay.v14.Material">
         <item name="tc_icon_outline_color">@color/icon_outline_color</item>
         <item name="tc_background_app">@color/background_app</item>
