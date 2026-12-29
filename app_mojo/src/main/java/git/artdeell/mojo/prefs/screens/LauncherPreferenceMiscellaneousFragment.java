@@ -44,8 +44,8 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
     public void onCreatePreferences(Bundle b, String str) {
         mVisibilityUpdater = this::updateVisibility;
         addPreferencesFromResource(R.xml.pref_misc);
-        Preference importPreference = requirePreference("runDataMigration");
-        importPreference.setOnPreferenceClickListener(preference -> {
+        Preference importPreference = findPreference("runDataMigration");
+        if(importPreference != null) importPreference.setOnPreferenceClickListener(preference -> {
             if(!ProgressLayout.ensureNoOngoingTasks(getContext())) return true;
             mMigrateLauncher.launch(null);
             return true;
@@ -57,7 +57,8 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
 
     private void updateVisibility(){
         requirePreference("microphoneAccessRequest").setVisible(!getLauncherActivity().checkForPermissionRationale(33, Manifest.permission.RECORD_AUDIO));
-        requirePreference("clearMetadataCache").setVisible(new File(Tools.DIR_CACHE, "string_cache").exists());
+        Preference clearCache = findPreference("clearMetadataCache");
+        if(clearCache != null) clearCache.setVisible(new File(Tools.DIR_CACHE, "string_cache").exists());
     }
 
     @Override
@@ -78,7 +79,8 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
         }
     }
     private void setupCacheClearPreference() {
-        Preference clearPreference = requirePreference("clearMetadataCache");
+        Preference clearPreference = findPreference("clearMetadataCache");
+        if(clearPreference == null) return;
         clearPreference.setOnPreferenceClickListener(preference -> {
             if(!ProgressLayout.ensureNoOngoingTasks(getContext())) return true;
             MojoApplication.sExecutorService.submit(() -> {
