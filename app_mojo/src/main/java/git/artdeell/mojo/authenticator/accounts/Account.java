@@ -89,7 +89,6 @@ public class Account {
      }
 
     public Bitmap getSkinFace(){
-        if(isLocal()) return null;
         File skinFaceFile = getSkinFaceFile();
         if(!skinFaceFile.exists()) return null;
         if(mFaceCache == null) {
@@ -99,6 +98,35 @@ public class Account {
     }
 
     private File getSkinFaceFile() {
-        return new File(Tools.DIR_CACHE,  "skin-face-" + profileId +"-"+authType.name() + ".webp");
+        return new File(Tools.DIR_CACHE,  "skin-face-" + getSkinKey() +"-"+authType.name() + ".webp");
+    }
+
+    /** Offline accounts share the zero profile id, so they are keyed by username instead. */
+    private String getSkinKey() {
+        return isLocal() ? "local-" + username : profileId;
+    }
+
+    /** Persistent PNG chosen by the user for this account. */
+    public File getSkinFile() {
+        return new File(Tools.DIR_DATA, "skins/" + getSkinKey() + ".png");
+    }
+
+    public boolean hasCustomSkin() {
+        return getSkinFile().exists();
+    }
+
+    /** Renders the head preview of a PNG skin and makes it the cached face of this account. */
+    public void applySkinFile(File skinPng) throws IOException {
+        Bitmap skinBitmap = BitmapFactory.decodeFile(skinPng.getAbsolutePath());
+        if(skinBitmap == null) throw new IOException("Skin file is not a readable image");
+        Bitmap skinFace = new SkinHeadRenderer().render(100, skinBitmap);
+        skinBitmap.recycle();
+        if(skinFace == null) throw new IOException("Could not render skin face");
+        File skinFaceFile = getSkinFaceFile();
+        FileUtils.ensureParentDirectory(skinFaceFile);
+        try(FileOutputStream fileOutputStream = new FileOutputStream(skinFaceFile)) {
+            skinFace.compress(Bitmap.CompressFormat.WEBP, 90, fileOutputStream);
+        }
+        mFaceCache = null;
     }
 }

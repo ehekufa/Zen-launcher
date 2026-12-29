@@ -34,6 +34,16 @@
             android:title="@string/preference_verify_manifest_title"
             android:summary="@string/preference_verify_manifest_description"/>
         <Preference
+            android:key="skinPickPreference"
+            android:icon="@drawable/ic_px_image"
+            android:title="@string/skin_pick_title"
+            android:summary="@string/skin_pick_summary" />
+        <Preference
+            android:key="skinUploadPreference"
+            android:icon="@drawable/ic_px_file_dl"
+            android:title="@string/skin_upload_title"
+            android:summary="@string/skin_upload_summary" />
+        <Preference
             android:key="microphoneAccessRequest"
             android:icon="@drawable/ic_microphone"
             android:title="@string/preference_microphone_access_title"

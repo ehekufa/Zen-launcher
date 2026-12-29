@@ -571,4 +571,15 @@
     <string name="mcl_setting_optimized_gc_subtitle">Smoother pauses for gameplay. Skipped if Java arguments already choose a GC.</string>
     <string name="main_settings_label">Settings</string>
     <string name="mod_imported">Mod added to the mods folder: %1$s</string>
+    <string name="skin_pick_title">Choose skin (PNG)</string>
+    <string name="skin_pick_summary">PNG 64x64 or 64x32. Shown in the launcher for this account.</string>
+    <string name="skin_upload_title">Upload skin to account</string>
+    <string name="skin_upload_summary">Microsoft and Ely.by accounts. Other players see it online.</string>
+    <string name="skin_saved">Skin saved</string>
+    <string name="skin_invalid">The file must be a PNG 64x64 or 64x32</string>
+    <string name="skin_import_failed">Could not load the skin</string>
+    <string name="skin_uploaded">Skin uploaded to the account</string>
+    <string name="skin_upload_failed">Could not upload the skin</string>
+    <string name="skin_upload_local_only">Offline accounts cannot upload skins. Add a Microsoft or Ely.by account.</string>
+    <string name="skin_pick_first">Choose a skin file first</string>
 </resources>

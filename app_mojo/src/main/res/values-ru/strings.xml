@@ -504,4 +504,15 @@
     <string name="mcl_setting_optimized_gc_subtitle">Более ровные паузы в игре. Не применяется, если в аргументах Java уже выбран другой сборщик.</string>
     <string name="main_settings_label">Настройки</string>
     <string name="mod_imported">Мод добавлен в папку mods: %1$s</string>
+    <string name="skin_pick_title">Выбрать скин (PNG)</string>
+    <string name="skin_pick_summary">PNG 64x64 или 64x32. Показывается в лаунчере для этого аккаунта.</string>
+    <string name="skin_upload_title">Загрузить скин в аккаунт</string>
+    <string name="skin_upload_summary">Аккаунты Microsoft и Ely.by. Скин увидят другие игроки онлайн.</string>
+    <string name="skin_saved">Скин сохранён</string>
+    <string name="skin_invalid">Файл должен быть PNG 64x64 или 64x32</string>
+    <string name="skin_import_failed">Не удалось загрузить скин</string>
+    <string name="skin_uploaded">Скин загружен в аккаунт</string>
+    <string name="skin_upload_failed">Не удалось загрузить скин в аккаунт</string>
+    <string name="skin_upload_local_only">Оффлайн-аккаунт не может загружать скины. Добавьте аккаунт Microsoft или Ely.by.</string>
+    <string name="skin_pick_first">Сначала выберите файл скина</string>
 </resources>
