@@ -20,7 +20,11 @@ import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
 import git.artdeell.mojo.CustomControlsActivity;
+import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.prefs.screens.LauncherPreferenceExperimentalFragment;
+import git.artdeell.mojo.prefs.screens.LauncherPreferenceFragment;
+import git.artdeell.mojo.prefs.screens.LauncherPreferenceMiscellaneousFragment;
 
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
@@ -46,6 +50,10 @@ public class MainMenuFragment extends Fragment {
         super(R.layout.fragment_launcher);
     }
 
+    private void openSettingsSection(Class<? extends androidx.fragment.app.Fragment> fragmentClass) {
+        Tools.swapFragment(requireActivity(), fragmentClass, LauncherActivity.SETTING_FRAGMENT_TAG, null);
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Button mNewsButton = view.findViewById(R.id.news_button);
@@ -64,6 +72,14 @@ public class MainMenuFragment extends Fragment {
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
 
+        Button mMainSettingsButton = view.findViewById(R.id.main_settings_button);
+        Button mExperimentalButton = view.findViewById(R.id.experimental_button);
+        Button mLanguageButton = view.findViewById(R.id.language_button);
+        Button mMiscButton = view.findViewById(R.id.misc_button);
+        mMainSettingsButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceFragment.class));
+        mExperimentalButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceExperimentalFragment.class));
+        mLanguageButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceFragment.class));
+        mMiscButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceMiscellaneousFragment.class));
         mSocialButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
 
 
