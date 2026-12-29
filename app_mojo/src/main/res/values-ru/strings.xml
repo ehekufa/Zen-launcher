@@ -503,4 +503,5 @@
     <string name="mcl_setting_optimized_gc">Оптимизированный сборщик мусора (G1)</string>
     <string name="mcl_setting_optimized_gc_subtitle">Более ровные паузы в игре. Не применяется, если в аргументах Java уже выбран другой сборщик.</string>
     <string name="main_settings_label">Настройки</string>
+    <string name="mod_imported">Мод добавлен в папку mods: %1$s</string>
 </resources>

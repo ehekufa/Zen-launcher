@@ -3,6 +3,8 @@ package git.artdeell.mojo.awt;
 import android.annotation.SuppressLint;
 import android.net.Uri;
 import android.os.Bundle;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.KeyEvent;
@@ -37,6 +39,9 @@ import git.artdeell.mojo.utils.jre.classfile.ClassFormatException;
 import git.artdeell.mojo.utils.jre.classfile.ClassVersionReader;
 
 import org.apache.commons.io.IOUtils;
+
+import git.artdeell.mojo.instances.Instance;
+import git.artdeell.mojo.instances.Instances;
 
 import java.io.EOFException;
 import java.io.File;
@@ -202,7 +207,14 @@ public class AWTActivity extends BaseActivity implements View.OnTouchListener {
             return;
         }
         try {
-            File cacheFile = new File(getCacheDir(), "mod-installer-temp");
+            String name = "mod.jar";
+            try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    int column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                    if (column >= 0 && cursor.getString(column) != null) name = cursor.getString(column);
+                }
+            } catch (Exception ignored) {}
+            File cacheFile = new File(getCacheDir(), name.replaceAll("[/\\\\]", "_"));
             InputStream contentStream = getContentResolver().openInputStream(uri);
             if(contentStream == null) throw new IOException("Failed to open content stream");
             try (FileOutputStream fileOutputStream = new FileOutputStream(cacheFile)) {
@@ -251,15 +263,37 @@ public class AWTActivity extends BaseActivity implements View.OnTouchListener {
         }
     }
 
+    /** Copies a jar that is not executable into the mods folder of the selected profile */
+    private void importAsMod(File modFile) {
+        try {
+            Instance instance = Instances.loadSelectedInstance();
+            if(instance == null) throw new IOException("No selected profile");
+            File modsDir = new File(instance.getGameDirectory(), "mods");
+            if(!modsDir.isDirectory() && !modsDir.mkdirs()) throw new IOException("Cannot create " + modsDir);
+            File target = new File(modsDir, modFile.getName());
+            try (InputStream in = new java.io.FileInputStream(modFile);
+                 FileOutputStream out = new FileOutputStream(target)) {
+                IOUtils.copy(in, out);
+            }
+            Tools.runOnUiThread(() -> {
+                Toast.makeText(this, getString(R.string.mod_imported, modFile.getName()), Toast.LENGTH_LONG).show();
+                finish();
+            });
+        } catch (Throwable e) {
+            Tools.showError(this, e, true);
+        }
+    }
+
     private void runModInstaller(File modFile, List<String> javaArgs) {
         JarFileProperties jarFileProperties = null;
         try {
             jarFileProperties = JarFileProperties.read(modFile);
-        }catch (IOException e) {
+        }catch (Throwable e) {
             Log.i("JavaGUILauncherActivity", "Failed to read JarFileProperties", e);
         }
         if(jarFileProperties == null) {
-            finalErrorDialog(getString(R.string.execute_jar_failed_to_read_file));
+            // No Main-Class: this is a mod or a library, not a runnable installer
+            importAsMod(modFile);
             return;
         }
         Runtime selectedRuntime = selectRuntime(jarFileProperties.minJavaVersion);
