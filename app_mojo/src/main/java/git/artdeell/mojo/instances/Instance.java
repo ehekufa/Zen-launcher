@@ -91,7 +91,19 @@ public class Instance extends DisplayInstance {
         return LauncherPreferences.PREF_RENDERER;
     }
 
+    /** G1 flags with smoother GC pauses. Only added when no GC is chosen explicitly. */
+    private static final String OPTIMIZED_GC_ARGS =
+            "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=100 " +
+            "-XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:G1NewSizePercent=20 " +
+            "-XX:G1ReservePercent=20 -XX:G1HeapRegionSize=16M -XX:InitiatingHeapOccupancyPercent=20";
+
     public String getLaunchArgs() {
+        String args = resolveLaunchArgs();
+        if(!LauncherPreferences.PREF_OPTIMIZED_GC || args.contains("-XX:+Use")) return args;
+        return args.isEmpty() ? OPTIMIZED_GC_ARGS : args + " " + OPTIMIZED_GC_ARGS;
+    }
+
+    private String resolveLaunchArgs() {
         if(!Tools.isValidString(jvmArgs)) return LauncherPreferences.PREF_CUSTOM_JAVA_ARGS;
         switch (argsMode) {
             case ARGS_MODE_REPLACE:

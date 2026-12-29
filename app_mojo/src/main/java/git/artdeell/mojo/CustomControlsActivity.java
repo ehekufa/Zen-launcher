@@ -1,5 +1,6 @@
 package git.artdeell.mojo;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -34,6 +35,7 @@ public class CustomControlsActivity extends BaseActivity implements EditorExitab
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
+		ThemeManager.apply(this);
 		super.onCreate(savedInstanceState);
 
 		mCropperLauncher = CropperUtils.registerCropper(this, this);

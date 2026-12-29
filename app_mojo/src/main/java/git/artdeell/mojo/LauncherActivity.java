@@ -1,5 +1,6 @@
 package git.artdeell.mojo;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import android.Manifest;
 import android.app.NotificationManager;
@@ -50,6 +51,8 @@ import git.artdeell.mojo.utils.NotificationUtils;
 
 public class LauncherActivity extends BaseActivity {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
+    /** Intent extra: fully qualified Fragment class name to open right away (used from the game) */
+    public static final String EXTRA_SETTINGS_FRAGMENT = "settings_fragment";
 
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
@@ -156,9 +159,31 @@ public class LauncherActivity extends BaseActivity {
     }
 
     @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        openRequestedSettings(intent);
+    }
+
+    private void openRequestedSettings(android.content.Intent intent) {
+        if(intent == null) return;
+        final String name = intent.getStringExtra(EXTRA_SETTINGS_FRAGMENT);
+        if(name == null) return;
+        intent.removeExtra(EXTRA_SETTINGS_FRAGMENT);
+        try {
+            final Class<? extends Fragment> fragmentClass = Class.forName(name).asSubclass(Fragment.class);
+            // Post so that the initial fragment transaction of the main menu is done first
+            getWindow().getDecorView().post(() -> Tools.swapFragment(this, fragmentClass, SETTING_FRAGMENT_TAG, null));
+        } catch (ClassNotFoundException e) {
+            Tools.showError(this, e);
+        }
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mojo_ui);
+        openRequestedSettings(getIntent());
         MoJsonDownloader.prepareSubstitutionMap(getAssets());
 
         try {

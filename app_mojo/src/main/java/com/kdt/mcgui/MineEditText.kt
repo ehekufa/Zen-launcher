@@ -1,5 +1,6 @@
 package com.kdt.mcgui
 
+import git.artdeell.mojo.utils.ThemeManager
 import android.content.Context
 import android.util.AttributeSet
 import androidx.core.content.res.ResourcesCompat
@@ -16,7 +17,7 @@ class MineEditText : AppCompatEditText {
     }
 
     fun initStyle() {
-        setBackgroundColor(ResourcesCompat.getColor(resources, R.color.background_input, null))
+        setBackgroundColor(ThemeManager.color(context, R.attr.tc_background_input))
         setPadding(5, 5, 5, 5)
     }
 }

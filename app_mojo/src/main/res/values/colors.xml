@@ -22,4 +22,40 @@
     <color name="primary_text">#2B3038</color>
     <color name="secondary_text">#7C8492</color>
 
+
+    <!-- Dark theme palette -->
+    <color name="dark_icon_outline_color">#C9D1DC</color>
+    <color name="dark_background_app">#1C1F24</color>
+    <color name="dark_minebutton_color">#6EC1EA</color>
+    <color name="dark_primary_text">#E8ECF2</color>
+    <color name="dark_line_unselected">#3A414B</color>
+    <color name="dark_background_status_bar">#181B20</color>
+    <color name="dark_background_overlay">#262A31</color>
+    <color name="dark_minebutton_secondary">#2C3139</color>
+    <color name="dark_button_normal">#2C3139</color>
+    <color name="dark_background_bottom_bar">#20242A</color>
+    <color name="dark_secondary_text">#9AA3B0</color>
+    <color name="dark_minebutton_pressed">#2F4A5A</color>
+    <color name="dark_divider">#3A414B</color>
+    <color name="dark_control_button_pressed_color">#4DFFFFFF</color>
+    <color name="dark_control_button_color">#4C8A94A6</color>
+    <color name="dark_background_input">#2A2F37</color>
+
+    <!-- Femboy theme palette -->
+    <color name="femboy_icon_outline_color">#7A3E66</color>
+    <color name="femboy_background_app">#FFF7FB</color>
+    <color name="femboy_minebutton_color">#F7A8D4</color>
+    <color name="femboy_primary_text">#5B2A4E</color>
+    <color name="femboy_line_unselected">#EBC6DD</color>
+    <color name="femboy_background_status_bar">#FDF0F7</color>
+    <color name="femboy_background_overlay">#FBEAF4</color>
+    <color name="femboy_minebutton_secondary">#FBD9EC</color>
+    <color name="femboy_button_normal">#F9E3F0</color>
+    <color name="femboy_background_bottom_bar">#FDF0F7</color>
+    <color name="femboy_secondary_text">#A0668C</color>
+    <color name="femboy_minebutton_pressed">#FCE1F0</color>
+    <color name="femboy_divider">#EBC6DD</color>
+    <color name="femboy_control_button_pressed_color">#4D7A3E66</color>
+    <color name="femboy_control_button_color">#4CF7A8D4</color>
+    <color name="femboy_background_input">#FCEFF7</color>
 </resources>

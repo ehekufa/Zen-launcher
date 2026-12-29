@@ -15,7 +15,7 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:statusBarColor">@color/background_status_bar</item>
         <item name="android:navigationBarColor">@color/background_app</item>
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+        <item name="preferenceTheme">@style/MojoLauncher.Preference</item>
         <item name="android:textSize">@dimen/_12ssp</item>
         <item name="dialogCornerRadius">0dp</item>
         <item name="android:seekBarStyle">@style/MojoLauncher.SeekBar</item>
@@ -24,9 +24,137 @@
         <item name="switchStyle">@style/MojoLauncher.Switch</item>
         <item name="buttonStyle">@style/MojoLauncher.Button</item>
         <item name="android:buttonStyleToggle">@style/MojoLauncher.Button.Toggle</item>
+        <item name="tc_icon_outline_color">@color/icon_outline_color</item>
+        <item name="tc_background_app">@color/background_app</item>
+        <item name="tc_minebutton_color">@color/minebutton_color</item>
+        <item name="tc_primary_text">@color/primary_text</item>
+        <item name="tc_line_unselected">@color/line_unselected</item>
+        <item name="tc_background_status_bar">@color/background_status_bar</item>
+        <item name="tc_background_overlay">@color/background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/minebutton_secondary</item>
+        <item name="tc_button_normal">@color/button_normal</item>
+        <item name="tc_background_bottom_bar">@color/background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/minebutton_pressed</item>
+        <item name="tc_divider">@color/divider</item>
+        <item name="tc_control_button_pressed_color">@color/control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/control_button_color</item>
+        <item name="tc_background_input">@color/background_input</item>
     </style>
 
     <style name="MojoLauncher.AppTheme" parent="MojoLauncher"/>
+
+    <style name="MojoLauncher.Preference" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="tc_icon_outline_color">@color/icon_outline_color</item>
+        <item name="tc_background_app">@color/background_app</item>
+        <item name="tc_minebutton_color">@color/minebutton_color</item>
+        <item name="tc_primary_text">@color/primary_text</item>
+        <item name="tc_line_unselected">@color/line_unselected</item>
+        <item name="tc_background_status_bar">@color/background_status_bar</item>
+        <item name="tc_background_overlay">@color/background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/minebutton_secondary</item>
+        <item name="tc_button_normal">@color/button_normal</item>
+        <item name="tc_background_bottom_bar">@color/background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/minebutton_pressed</item>
+        <item name="tc_divider">@color/divider</item>
+        <item name="tc_control_button_pressed_color">@color/control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/control_button_color</item>
+        <item name="tc_background_input">@color/background_input</item>
+    </style>
+    <style name="MojoLauncher.Dark.Preference" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="tc_icon_outline_color">@color/dark_icon_outline_color</item>
+        <item name="tc_background_app">@color/dark_background_app</item>
+        <item name="tc_minebutton_color">@color/dark_minebutton_color</item>
+        <item name="tc_primary_text">@color/dark_primary_text</item>
+        <item name="tc_line_unselected">@color/dark_line_unselected</item>
+        <item name="tc_background_status_bar">@color/dark_background_status_bar</item>
+        <item name="tc_background_overlay">@color/dark_background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/dark_minebutton_secondary</item>
+        <item name="tc_button_normal">@color/dark_button_normal</item>
+        <item name="tc_background_bottom_bar">@color/dark_background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/dark_secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/dark_minebutton_pressed</item>
+        <item name="tc_divider">@color/dark_divider</item>
+        <item name="tc_control_button_pressed_color">@color/dark_control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/dark_control_button_color</item>
+        <item name="tc_background_input">@color/dark_background_input</item>
+    </style>
+    <style name="MojoLauncher.Femboy.Preference" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="tc_icon_outline_color">@color/femboy_icon_outline_color</item>
+        <item name="tc_background_app">@color/femboy_background_app</item>
+        <item name="tc_minebutton_color">@color/femboy_minebutton_color</item>
+        <item name="tc_primary_text">@color/femboy_primary_text</item>
+        <item name="tc_line_unselected">@color/femboy_line_unselected</item>
+        <item name="tc_background_status_bar">@color/femboy_background_status_bar</item>
+        <item name="tc_background_overlay">@color/femboy_background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/femboy_minebutton_secondary</item>
+        <item name="tc_button_normal">@color/femboy_button_normal</item>
+        <item name="tc_background_bottom_bar">@color/femboy_background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/femboy_secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/femboy_minebutton_pressed</item>
+        <item name="tc_divider">@color/femboy_divider</item>
+        <item name="tc_control_button_pressed_color">@color/femboy_control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/femboy_control_button_color</item>
+        <item name="tc_background_input">@color/femboy_background_input</item>
+    </style>
+
+    <style name="MojoLauncher.Dark" parent="MojoLauncher">
+        <item name="preferenceTheme">@style/MojoLauncher.Dark.Preference</item>
+        <item name="colorAccent">@color/dark_minebutton_color</item>
+        <item name="colorControlActivated">@color/dark_minebutton_color</item>
+        <item name="colorButtonNormal">@color/dark_button_normal</item>
+        <item name="android:textColorPrimary">@color/dark_primary_text</item>
+        <item name="android:textColorSecondary">@color/dark_secondary_text</item>
+        <item name="android:statusBarColor">@color/dark_background_status_bar</item>
+        <item name="android:navigationBarColor">@color/dark_background_app</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="tc_icon_outline_color">@color/dark_icon_outline_color</item>
+        <item name="tc_background_app">@color/dark_background_app</item>
+        <item name="tc_minebutton_color">@color/dark_minebutton_color</item>
+        <item name="tc_primary_text">@color/dark_primary_text</item>
+        <item name="tc_line_unselected">@color/dark_line_unselected</item>
+        <item name="tc_background_status_bar">@color/dark_background_status_bar</item>
+        <item name="tc_background_overlay">@color/dark_background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/dark_minebutton_secondary</item>
+        <item name="tc_button_normal">@color/dark_button_normal</item>
+        <item name="tc_background_bottom_bar">@color/dark_background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/dark_secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/dark_minebutton_pressed</item>
+        <item name="tc_divider">@color/dark_divider</item>
+        <item name="tc_control_button_pressed_color">@color/dark_control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/dark_control_button_color</item>
+        <item name="tc_background_input">@color/dark_background_input</item>
+    </style>
+    <style name="MojoLauncher.Femboy" parent="MojoLauncher">
+        <item name="preferenceTheme">@style/MojoLauncher.Femboy.Preference</item>
+        <item name="colorAccent">@color/femboy_minebutton_color</item>
+        <item name="colorControlActivated">@color/femboy_minebutton_color</item>
+        <item name="colorButtonNormal">@color/femboy_button_normal</item>
+        <item name="android:textColorPrimary">@color/femboy_primary_text</item>
+        <item name="android:textColorSecondary">@color/femboy_secondary_text</item>
+        <item name="android:statusBarColor">@color/femboy_background_status_bar</item>
+        <item name="android:navigationBarColor">@color/femboy_background_app</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="tc_icon_outline_color">@color/femboy_icon_outline_color</item>
+        <item name="tc_background_app">@color/femboy_background_app</item>
+        <item name="tc_minebutton_color">@color/femboy_minebutton_color</item>
+        <item name="tc_primary_text">@color/femboy_primary_text</item>
+        <item name="tc_line_unselected">@color/femboy_line_unselected</item>
+        <item name="tc_background_status_bar">@color/femboy_background_status_bar</item>
+        <item name="tc_background_overlay">@color/femboy_background_overlay</item>
+        <item name="tc_minebutton_secondary">@color/femboy_minebutton_secondary</item>
+        <item name="tc_button_normal">@color/femboy_button_normal</item>
+        <item name="tc_background_bottom_bar">@color/femboy_background_bottom_bar</item>
+        <item name="tc_secondary_text">@color/femboy_secondary_text</item>
+        <item name="tc_minebutton_pressed">@color/femboy_minebutton_pressed</item>
+        <item name="tc_divider">@color/femboy_divider</item>
+        <item name="tc_control_button_pressed_color">@color/femboy_control_button_pressed_color</item>
+        <item name="tc_control_button_color">@color/femboy_control_button_color</item>
+        <item name="tc_background_input">@color/femboy_background_input</item>
+    </style>
 
     <style name="MojoLauncher.SeekBar" parent="Widget.AppCompat.SeekBar">
         <item name="android:progressDrawable">@drawable/minepb_progress</item>

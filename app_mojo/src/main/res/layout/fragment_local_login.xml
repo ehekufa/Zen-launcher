@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_app"
+    android:background="?attr/tc_background_app"
     android:paddingHorizontal="@dimen/fragment_padding_medium"
     >
 
@@ -56,7 +56,7 @@
         android:onClick="loginMC"
         android:text="@string/login_online_login_label"
 
-        android:textColor="@color/primary_text"
+        android:textColor="?attr/tc_primary_text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/login_edit_email" />

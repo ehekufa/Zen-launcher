@@ -20,7 +20,11 @@ import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
 import git.artdeell.mojo.CustomControlsActivity;
+import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.prefs.screens.LauncherPreferenceExperimentalFragment;
+import git.artdeell.mojo.prefs.screens.LauncherPreferenceFragment;
+import git.artdeell.mojo.prefs.screens.LauncherPreferenceMiscellaneousFragment;
 
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
@@ -46,13 +50,16 @@ public class MainMenuFragment extends Fragment {
         super(R.layout.fragment_launcher);
     }
 
+    private void openSettingsSection(Class<? extends androidx.fragment.app.Fragment> fragmentClass) {
+        Tools.swapFragment(requireActivity(), fragmentClass, LauncherActivity.SETTING_FRAGMENT_TAG, null);
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mNewsButton = view.findViewById(R.id.news_button);
-        Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
-        Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
-        Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
-        Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
+        View mNewsButton = view.findViewById(R.id.news_button);
+        View mCustomControlButton = view.findViewById(R.id.custom_control_button);
+        View mInstallJarButton = view.findViewById(R.id.install_jar_button);
+        Button mSocialButton = view.findViewById(R.id.social_media_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -65,9 +72,16 @@ public class MainMenuFragment extends Fragment {
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
 
-        mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
+        View mMainSettingsButton = view.findViewById(R.id.main_settings_button);
+        View mExperimentalButton = view.findViewById(R.id.experimental_button);
+        View mLanguageButton = view.findViewById(R.id.language_button);
+        View mMiscButton = view.findViewById(R.id.misc_button);
+        mMainSettingsButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceFragment.class));
+        mExperimentalButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceExperimentalFragment.class));
+        mLanguageButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceFragment.class));
+        mMiscButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceMiscellaneousFragment.class));
+        mSocialButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
 
-        mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
 
 
         mNewsButton.setOnLongClickListener((v)->{

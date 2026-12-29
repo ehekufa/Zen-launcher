@@ -52,6 +52,19 @@
 				android:inputType="textFilter|textImeMultiLine|textAutoComplete|textAutoCorrect"
 				tools:ignore="TouchTargetSizeCheck" />
 
+			<ImageButton
+				android:id="@+id/top_panel_toggle"
+				android:layout_width="48dp"
+				android:layout_height="26dp"
+				android:layout_gravity="top|center_horizontal"
+				android:layout_marginTop="4dp"
+				android:background="@drawable/background_card"
+				android:contentDescription="@string/top_panel_toggle"
+				android:elevation="6dp"
+				android:padding="2dp"
+				android:scaleType="centerInside"
+				android:src="@drawable/ic_chevron_up" />
+
 			<git.artdeell.mojo.input.handleview.DrawerPullButton
 				android:id="@+id/drawer_button"
 				android:layout_width="40dp"
@@ -114,6 +127,125 @@
 			/>
 
 	</FrameLayout>
+
+	<!-- Swipe-in side panel: settings sections and in-game actions, icon only -->
+	<ScrollView
+		android:id="@+id/game_side_panel"
+		android:layout_width="72dp"
+		android:layout_height="match_parent"
+		android:layout_gravity="start"
+		android:background="?attr/tc_background_app"
+		android:elevation="12dp"
+		android:fillViewport="true">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:gravity="center_horizontal"
+			android:paddingTop="56dp"
+			android:paddingBottom="16dp">
+
+			<ImageButton
+				android:id="@+id/side_section_0"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_image_renderer" />
+			<ImageButton
+				android:id="@+id/side_section_1"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_gamepad" />
+			<ImageButton
+				android:id="@+id/side_section_2"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_java" />
+			<ImageButton
+				android:id="@+id/side_section_3"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_runtime_mgr" />
+			<ImageButton
+				android:id="@+id/side_section_4"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_experiment" />
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/tc_minebutton_secondary" />
+
+			<ImageButton
+				android:id="@+id/side_action_0"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_arrow_left" />
+			<ImageButton
+				android:id="@+id/side_action_1"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_console" />
+			<ImageButton
+				android:id="@+id/side_action_2"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_letters" />
+			<ImageButton
+				android:id="@+id/side_action_3"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_sliders" />
+			<ImageButton
+				android:id="@+id/side_action_4"
+				android:layout_width="44dp"
+				android:layout_height="44dp"
+				android:layout_marginBottom="10dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:scaleType="centerInside"
+				android:padding="8dp"
+				android:src="@drawable/ic_px_control_size" />
+
+		</LinearLayout>
+	</ScrollView>
 
 	<ListView
 		android:layout_width="200dp"

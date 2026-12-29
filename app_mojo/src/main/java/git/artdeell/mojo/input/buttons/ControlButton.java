@@ -1,10 +1,17 @@
 package git.artdeell.mojo.input.buttons;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import static git.artdeell.mojo.CallbackBridge.sendMouseButton;
 
 import android.annotation.SuppressLint;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Paint;
+import android.content.res.Resources;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
@@ -40,6 +47,14 @@ public class ControlButton extends TextView implements ControlInterface {
 
     /* Cache value from the ControlData radius for drawing purposes */
     private float mComputedRadius;
+    private final Path mClipPath = new Path();
+    private final RectF mClipRect = new RectF();
+    private int mToggleAccent = Color.parseColor("#8ED3F2");
+    // Same look as the main menu MineButton: soft fill, thin stroke, bold text
+    private final Paint mStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int mFillNormal, mFillToggled, mStrokeNormal, mStrokeToggled;
+    private float mStrokeWidth;
     private boolean mHasBitmap;
 
     protected boolean mIsToggled = false;
@@ -49,10 +64,19 @@ public class ControlButton extends TextView implements ControlInterface {
         mControlLayout = layout;
         setGravity(Gravity.CENTER);
         setAllCaps(LauncherPreferences.PREF_BUTTON_ALL_CAPS);
-        setTextColor(Color.WHITE);
+        setTextColor(ThemeManager.color(getContext(), R.attr.tc_primary_text));
         setPadding(4, 4, 4, 4);
         setTextSize(14); // Nullify the default size setting
         setOutlineProvider(null); // Disable shadow casting, removing one drawing pass
+        setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
+        mFillNormal = ThemeManager.color(getContext(), R.attr.tc_button_normal);
+        mFillToggled = ThemeManager.color(getContext(), R.attr.tc_minebutton_pressed);
+        mStrokeNormal = ThemeManager.color(getContext(), R.attr.tc_line_unselected);
+        mStrokeToggled = ThemeManager.color(getContext(), R.attr.tc_minebutton_color);
+        mStrokeWidth = getResources().getDisplayMetrics().density;
+        mStrokePaint.setStyle(Paint.Style.STROKE);
+        mStrokePaint.setStrokeWidth(mStrokeWidth);
+        mFillPaint.setStyle(Paint.Style.FILL);
 
         //setOnLongClickListener(this);
 
@@ -83,6 +107,7 @@ public class ControlButton extends TextView implements ControlInterface {
             //For the toggle layer
             final TypedValue value = new TypedValue();
             getContext().getTheme().resolveAttribute(R.attr.colorAccent, value, true);
+            mToggleAccent = value.data;
             mRectPaint.setColor(value.data);
             mRectPaint.setAlpha(BackgroundTint.BACKGROUND_TOGGLE_TINT_ALPHA);
         } else {
@@ -96,6 +121,7 @@ public class ControlButton extends TextView implements ControlInterface {
         ControlInterface.super.setProperties(properties, changePos);
 
         mHasBitmap = Tools.isValidString(mProperties.bitmapTag);
+        mComputedRadius = ControlInterface.super.computeCornerRadius(mProperties.cornerRadius);
 
         if(mHasBitmap) setupBitmapTint();
         else setupNormalTint();
@@ -105,10 +131,25 @@ public class ControlButton extends TextView implements ControlInterface {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        // Clip background, bitmap tint and text to a rounded rectangle
+        final int save = canvas.save();
+        mClipRect.set(0, 0, getWidth(), getHeight());
+        mClipPath.reset();
+        mClipPath.addRoundRect(mClipRect, mComputedRadius, mComputedRadius, Path.Direction.CW);
+        canvas.clipPath(mClipPath);
+        if(!mHasBitmap) {
+            boolean toggled = isActivated();
+            mFillPaint.setColor(toggled ? mFillToggled : mFillNormal);
+            mStrokePaint.setColor(toggled ? mStrokeToggled : mStrokeNormal);
+            // Inset by half the stroke so the outline is not cut by the clip
+            float inset = mStrokeWidth / 2f;
+            mClipRect.set(inset, inset, getWidth() - inset, getHeight() - inset);
+            canvas.drawRoundRect(mClipRect, mComputedRadius, mComputedRadius, mFillPaint);
+            canvas.drawRoundRect(mClipRect, mComputedRadius, mComputedRadius, mStrokePaint);
+            mClipRect.set(0, 0, getWidth(), getHeight());
+        }
         super.onDraw(canvas);
-        // Bitmap uses a tint list, so don't do any custom rendering
-        if(mHasBitmap || !isActivated()) return;
-        canvas.drawRoundRect(0, 0, getWidth(), getHeight(), mComputedRadius, mComputedRadius, mRectPaint);
+        canvas.restoreToCount(save);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package git.artdeell.mojo.prefs;
 
+import git.artdeell.mojo.utils.ThemeManager;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -61,7 +62,7 @@ public class CustomSeekBarPreference extends SeekBarPreference {
     public void onBindViewHolder(@NonNull PreferenceViewHolder view) {
         super.onBindViewHolder(view);
         TextView titleTextView = (TextView) view.findViewById(android.R.id.title);
-        titleTextView.setTextColor(Color.parseColor("#2B3038"));
+        titleTextView.setTextColor(ThemeManager.color(titleTextView.getContext(), R.attr.tc_primary_text));
 
         mTextView = (TextView) view.findViewById(R.id.seekbar_value);
         mTextView.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_START);
