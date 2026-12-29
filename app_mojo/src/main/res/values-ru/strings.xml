@@ -519,15 +519,18 @@
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_femboy">Фембой</string>
+    <string name="theme_newyear">Новогодняя</string>
     <string-array name="theme_names">
         <item>@string/theme_light</item>
         <item>@string/theme_dark</item>
         <item>@string/theme_femboy</item>
+        <item>@string/theme_newyear</item>
     </string-array>
     <string-array name="theme_values">
         <item>light</item>
         <item>dark</item>
         <item>femboy</item>
+        <item>newyear</item>
     </string-array>
     <string name="mods_button_description">Моды</string>
     <string name="mod_browser_search_hint">Поиск модов на Modrinth</string>
