@@ -603,6 +603,6 @@
     <string name="mod_browser_error">Could not load mods from Modrinth</string>
     <string name="mod_browser_no_profile">Select a profile first</string>
     <string name="mod_browser_no_version">No compatible version for this profile</string>
-    <string name="mod_browser_installed">Installed %1$s into the profile's mods folder</string>
+    <string name="mod_browser_installed">Installed %1$s into the profile\'s mods folder</string>
     <string name="mod_browser_failed">Could not install the mod</string>
 </resources>
