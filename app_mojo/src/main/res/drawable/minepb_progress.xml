@@ -6,9 +6,17 @@
         </shape>
     </item>
     <item android:id="@android:id/progress">
-        <clip android:clipOrientation="horizontal" android:gravity="left" android:drawable="?attr/tc_minebutton_color"/>
+        <clip android:clipOrientation="horizontal" android:gravity="left">
+            <shape>
+                <solid android:color="?attr/tc_minebutton_color"/>
+            </shape>
+        </clip>
     </item>
     <item android:id="@android:id/secondaryProgress">
-        <clip android:clipOrientation="horizontal" android:gravity="left" android:drawable="?attr/tc_minebutton_color"/>
+        <clip android:clipOrientation="horizontal" android:gravity="left">
+            <shape>
+                <solid android:color="?attr/tc_minebutton_color"/>
+            </shape>
+        </clip>
     </item>
 </layer-list>
