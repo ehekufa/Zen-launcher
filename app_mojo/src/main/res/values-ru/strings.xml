@@ -529,4 +529,13 @@
         <item>dark</item>
         <item>femboy</item>
     </string-array>
+    <string name="mods_button_description">Моды</string>
+    <string name="mod_browser_search_hint">Поиск модов на Modrinth</string>
+    <string name="mod_browser_install">Установить</string>
+    <string name="mod_browser_no_results">Моды не найдены</string>
+    <string name="mod_browser_error">Не удалось загрузить моды с Modrinth</string>
+    <string name="mod_browser_no_profile">Сначала выберите профиль</string>
+    <string name="mod_browser_no_version">Нет подходящей версии для этого профиля</string>
+    <string name="mod_browser_installed">%1$s установлен в папку mods профиля</string>
+    <string name="mod_browser_failed">Не удалось установить мод</string>
 </resources>

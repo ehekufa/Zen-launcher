@@ -53,6 +53,16 @@
             android:src="@drawable/ic_px_java_run" />
 
         <ImageButton
+            android:id="@+id/mods_button"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/mods_button_description"
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_file_dl" />
+
+        <ImageButton
             android:id="@+id/main_settings_button"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
