@@ -56,9 +56,9 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mNewsButton = view.findViewById(R.id.news_button);
-        Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
-        Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
+        View mNewsButton = view.findViewById(R.id.news_button);
+        View mCustomControlButton = view.findViewById(R.id.custom_control_button);
+        View mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mSocialButton = view.findViewById(R.id.social_media_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
@@ -72,10 +72,10 @@ public class MainMenuFragment extends Fragment {
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
 
-        Button mMainSettingsButton = view.findViewById(R.id.main_settings_button);
-        Button mExperimentalButton = view.findViewById(R.id.experimental_button);
-        Button mLanguageButton = view.findViewById(R.id.language_button);
-        Button mMiscButton = view.findViewById(R.id.misc_button);
+        View mMainSettingsButton = view.findViewById(R.id.main_settings_button);
+        View mExperimentalButton = view.findViewById(R.id.experimental_button);
+        View mLanguageButton = view.findViewById(R.id.language_button);
+        View mMiscButton = view.findViewById(R.id.misc_button);
         mMainSettingsButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceFragment.class));
         mExperimentalButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceExperimentalFragment.class));
         mLanguageButton.setOnClickListener(v -> openSettingsSection(LauncherPreferenceFragment.class));

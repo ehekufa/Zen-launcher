@@ -5,6 +5,8 @@ import static git.artdeell.mojo.CallbackBridge.sendMouseButton;
 import android.annotation.SuppressLint;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
@@ -40,6 +42,9 @@ public class ControlButton extends TextView implements ControlInterface {
 
     /* Cache value from the ControlData radius for drawing purposes */
     private float mComputedRadius;
+    private final Path mClipPath = new Path();
+    private final RectF mClipRect = new RectF();
+    private int mToggleAccent = Color.parseColor("#8ED3F2");
     private boolean mHasBitmap;
 
     protected boolean mIsToggled = false;
@@ -83,6 +88,7 @@ public class ControlButton extends TextView implements ControlInterface {
             //For the toggle layer
             final TypedValue value = new TypedValue();
             getContext().getTheme().resolveAttribute(R.attr.colorAccent, value, true);
+            mToggleAccent = value.data;
             mRectPaint.setColor(value.data);
             mRectPaint.setAlpha(BackgroundTint.BACKGROUND_TOGGLE_TINT_ALPHA);
         } else {
@@ -96,6 +102,7 @@ public class ControlButton extends TextView implements ControlInterface {
         ControlInterface.super.setProperties(properties, changePos);
 
         mHasBitmap = Tools.isValidString(mProperties.bitmapTag);
+        mComputedRadius = ControlInterface.super.computeCornerRadius(mProperties.cornerRadius);
 
         if(mHasBitmap) setupBitmapTint();
         else setupNormalTint();
@@ -105,10 +112,20 @@ public class ControlButton extends TextView implements ControlInterface {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        // Clip background, bitmap tint and text to a rounded rectangle
+        final int save = canvas.save();
+        mClipRect.set(0, 0, getWidth(), getHeight());
+        mClipPath.reset();
+        mClipPath.addRoundRect(mClipRect, mComputedRadius, mComputedRadius, Path.Direction.CW);
+        canvas.clipPath(mClipPath);
+        if(!mHasBitmap) {
+            boolean toggled = isActivated();
+            mRectPaint.setColor(toggled ? mToggleAccent : Color.WHITE);
+            mRectPaint.setAlpha(toggled ? BackgroundTint.BACKGROUND_TOGGLE_TINT_ALPHA : BackgroundTint.BACKGROUND_DEFAULT_TINT_ALPHA);
+            canvas.drawRoundRect(mClipRect, mComputedRadius, mComputedRadius, mRectPaint);
+        }
         super.onDraw(canvas);
-        // Bitmap uses a tint list, so don't do any custom rendering
-        if(mHasBitmap || !isActivated()) return;
-        canvas.drawRoundRect(0, 0, getWidth(), getHeight(), mComputedRadius, mComputedRadius, mRectPaint);
+        canvas.restoreToCount(save);
     }
 
     @Override

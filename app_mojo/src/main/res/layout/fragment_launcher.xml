@@ -22,89 +22,75 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/news_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mcl_tab_wiki"
-            android:drawableStart="@drawable/ic_px_image" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_image" />
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/custom_control_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mcl_option_customcontrol"
-            android:drawableStart="@drawable/ic_px_gamepad" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_gamepad" />
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/install_jar_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/main_install_jar_file"
-            android:drawableStart="@drawable/ic_px_java_run" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_java_run" />
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/main_settings_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/main_settings_label"
-            android:drawableStart="@drawable/ic_px_sliders" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_sliders" />
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/experimental_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/preference_experimental_title"
-            android:drawableStart="@drawable/ic_px_experiment" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_experiment" />
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/language_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/preference_force_english_title"
-            android:drawableStart="@drawable/ic_px_translate" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_translate" />
 
-        <com.kdt.mcgui.LauncherMenuButton
+        <ImageButton
             android:id="@+id/misc_button"
-            style="@style/LauncherMenuButton.Universal"
             android:layout_width="@dimen/_44sdp"
             android:layout_height="@dimen/_44sdp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/preference_misc_title"
-            android:drawableStart="@drawable/ic_px_gestures" />
+            android:padding="@dimen/_9sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_px_gestures" />
     </LinearLayout>
 
     <!-- Top: social link, centred over the content area -->
